@@ -33,6 +33,7 @@ services:
       DB_PASSWORD: password
       # Это адрес, по которому сайт будет стучаться к Rust-бэкенду
       RUST_API_URL: http://host.docker.internal:3000
+      SKIP_COMPOSER_INSTALL: "true"
     volumes:
       - ./php_web:/app
     depends_on:
