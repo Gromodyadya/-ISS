@@ -1,7 +1,7 @@
 version: '3.8'
 
 services:
-  # База данных PostgreSQL (как в ТЗ)
+  # --- Бэкенд (База данных) ---
   db:
     image: postgres:15-alpine
     container_name: iss_db
@@ -14,21 +14,27 @@ services:
     volumes:
       - pg_data:/var/lib/postgresql/data
 
-  # Redis (Новое требование из ТЗ для кэша и Rate-Limit)
   redis:
     image: redis:7-alpine
     container_name: iss_redis
     ports:
       - "6379:6379"
 
-  # Интерфейс для просмотра БД (опционально, удобно для проверки)
-  pgadmin:
-    image: dpage/pgadmin4
-    environment:
-      PGADMIN_DEFAULT_EMAIL: admin@admin.com
-      PGADMIN_DEFAULT_PASSWORD: root
+  # --- Фронтенд (Laravel) ---
+  web:
+    image: bitnami/laravel:10
+    container_name: iss_web
     ports:
-      - "5050:80"
+      - "8000:8000"
+    environment:
+      DB_HOST: db
+      DB_DATABASE: iss_data
+      DB_USERNAME: postgres
+      DB_PASSWORD: password
+      # Это адрес, по которому сайт будет стучаться к Rust-бэкенду
+      RUST_API_URL: http://host.docker.internal:3000
+    volumes:
+      - ./php_web:/app
     depends_on:
       - db
 
