@@ -22,7 +22,7 @@ services:
 
   # --- Фронтенд (Laravel) ---
   web:
-    image: bitnami/laravel:10
+    image: bitnami/laravel:latest
     container_name: iss_web
     ports:
       - "8000:8000"
