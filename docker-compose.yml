@@ -24,7 +24,7 @@ services:
   web:
     image: bitnami/laravel:latest
     container_name: iss_web
-    user: root 
+    user: root
     ports:
       - "8000:8000"
     environment:
@@ -32,13 +32,12 @@ services:
       DB_DATABASE: iss_data
       DB_USERNAME: postgres
       DB_PASSWORD: password
-      # Это адрес, по которому сайт будет стучаться к Rust-бэкенду
       RUST_API_URL: http://host.docker.internal:3000
-      SKIP_COMPOSER_INSTALL: "false"
     volumes:
       - ./php_web:/app
     depends_on:
       - db
+    command: /bin/sh -c "sleep infinity" 
 
 volumes:
   pg_data:

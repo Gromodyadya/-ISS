@@ -13,7 +13,6 @@ pub async fn rate_limit_middleware(
     req: Request<axum::body::Body>,
     next: Next,
 ) -> Result<Response, StatusCode> {
-    // В реальном проекте берем IP из заголовков. Для теста используем "user_ip"
     let key = "rate_limit:user_ip"; 
     
     let mut con = state.redis.get_async_connection().await.map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?;

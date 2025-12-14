@@ -75,7 +75,7 @@
 <div class="container py-5">
     <!-- Заголовок -->
     <div class="glass-panel text-center">
-        <h1 class="display-5 fw-bold">🚀 Система мониторинга ISS</h1>
+        <h1 class="display-5 fw-bold">Система мониторинга ISS</h1>
         <p class="text-muted">Данные поступают из Rust-микросервиса</p>
     </div>
 
@@ -85,7 +85,7 @@
             
             <!-- Поиск -->
             <div class="col-md-4">
-                <label class="form-label">🔍 Поиск</label>
+                <label class="form-label">Поиск</label>
                 <input type="text" name="search" class="form-control bg-dark text-white border-secondary" 
                        placeholder="Широта, долгота или видимость..." value="{{ $search }}">
             </div>
@@ -136,9 +136,9 @@
                         <td>{{ number_format($record->longitude, 4) }}</td>
                         <td>
                             @if(strtolower(trim($record->visibility)) == 'daylight')
-                                <span class="status-badge status-day">☀️ День</span>
+                                <span class="status-badge status-day">День</span>
                             @else
-                                <span class="status-badge status-night">🌙 Ночь/Тень</span>
+                                <span class="status-badge status-night">Ночь/Тень</span>
                             @endif
                         </td>
                         <td>{{ \Carbon\Carbon::parse($record->fetched_at)->format('d.m.Y H:i:s') }}</td>
